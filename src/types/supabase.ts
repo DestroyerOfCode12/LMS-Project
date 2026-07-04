@@ -9,99 +9,158 @@ export type Json =
 export interface Database {
   public: {
     Tables: {
-      books: {
-        Row: {
-          id: string
-          title: string
-          author: string
-          genre: string
-          isbn: string
-          published_year: number
-          cover_url: string | null
-          status: string
-          created_at: string | null
-          updated_at: string | null
-        }
-        Insert: {
-          id?: string
-          title: string
-          author: string
-          genre: string
-          isbn: string
-          published_year: number
-          cover_url?: string | null
-          status?: string
-          created_at?: string | null
-          updated_at?: string | null
-        }
-        Update: {
-          id?: string
-          title?: string
-          author?: string
-          genre?: string
-          isbn?: string
-          published_year?: number
-          cover_url?: string | null
-          status?: string
-          created_at?: string | null
-          updated_at?: string | null
-        }
-      }
-      borrowers: {
+      categories: {
         Row: {
           id: string
           name: string
-          email: string
-          phone: string
-          address: string | null
+          slug: string
+          image_url: string | null
           created_at: string | null
         }
         Insert: {
           id?: string
           name: string
-          email: string
-          phone: string
-          address?: string | null
+          slug: string
+          image_url?: string | null
           created_at?: string | null
         }
         Update: {
           id?: string
           name?: string
-          email?: string
-          phone?: string
-          address?: string | null
+          slug?: string
+          image_url?: string | null
           created_at?: string | null
         }
       }
-      transactions: {
+      products: {
         Row: {
           id: string
-          book_id: string | null
-          borrower_id: string | null
-          borrow_date: string
-          due_date: string
-          return_date: string | null
-          status: string
+          category_id: string | null
+          name: string
+          slug: string
+          description: string
+          image_url: string
+          gallery_urls: string[]
+          base_price: number
+          sizes: Json
+          flavors: string[]
+          is_featured: boolean
+          is_available: boolean
           created_at: string | null
         }
         Insert: {
           id?: string
-          book_id?: string | null
-          borrower_id?: string | null
-          borrow_date?: string
-          due_date: string
-          return_date?: string | null
-          status?: string
+          category_id?: string | null
+          name: string
+          slug: string
+          description?: string
+          image_url: string
+          gallery_urls?: string[]
+          base_price: number
+          sizes?: Json
+          flavors?: string[]
+          is_featured?: boolean
+          is_available?: boolean
           created_at?: string | null
         }
         Update: {
           id?: string
-          book_id?: string | null
-          borrower_id?: string | null
-          borrow_date?: string
-          due_date?: string
-          return_date?: string | null
+          category_id?: string | null
+          name?: string
+          slug?: string
+          description?: string
+          image_url?: string
+          gallery_urls?: string[]
+          base_price?: number
+          sizes?: Json
+          flavors?: string[]
+          is_featured?: boolean
+          is_available?: boolean
+          created_at?: string | null
+        }
+      }
+      orders: {
+        Row: {
+          id: string
+          customer_name: string
+          email: string
+          phone: string
+          fulfillment_method: string
+          delivery_address: string | null
+          fulfillment_date: string
+          notes: string | null
+          subtotal: number
+          total: number
+          status: string
+          payment_status: string
+          created_at: string | null
+        }
+        Insert: {
+          id?: string
+          customer_name: string
+          email: string
+          phone: string
+          fulfillment_method: string
+          delivery_address?: string | null
+          fulfillment_date: string
+          notes?: string | null
+          subtotal: number
+          total: number
           status?: string
+          payment_status?: string
+          created_at?: string | null
+        }
+        Update: {
+          id?: string
+          customer_name?: string
+          email?: string
+          phone?: string
+          fulfillment_method?: string
+          delivery_address?: string | null
+          fulfillment_date?: string
+          notes?: string | null
+          subtotal?: number
+          total?: number
+          status?: string
+          payment_status?: string
+          created_at?: string | null
+        }
+      }
+      order_items: {
+        Row: {
+          id: string
+          order_id: string
+          product_id: string | null
+          product_name: string
+          size_label: string | null
+          flavor: string | null
+          quantity: number
+          unit_price: number
+          line_total: number
+          created_at: string | null
+        }
+        Insert: {
+          id?: string
+          order_id: string
+          product_id?: string | null
+          product_name: string
+          size_label?: string | null
+          flavor?: string | null
+          quantity: number
+          unit_price: number
+          line_total: number
+          created_at?: string | null
+        }
+        Update: {
+          id?: string
+          order_id?: string
+          product_id?: string | null
+          product_name?: string
+          size_label?: string | null
+          flavor?: string | null
+          quantity?: number
+          unit_price?: number
+          line_total?: number
           created_at?: string | null
         }
       }
@@ -110,10 +169,7 @@ export interface Database {
       [_ in never]: never
     }
     Functions: {
-      update_overdue_status: {
-        Args: Record<PropertyKey, never>
-        Returns: undefined
-      }
+      [_ in never]: never
     }
     Enums: {
       [_ in never]: never

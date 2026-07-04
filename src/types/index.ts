@@ -1,57 +1,58 @@
-/**
- * Type Definitions for Library Management System
- * 
- * This file contains all the TypeScript interfaces and types used throughout
- * the application for type safety and better development experience.
- */
-
-/**
- * Book Interface
- * 
- * Represents a book in the library system with all its properties
- * and current status information.
- */
-export interface Book {
-  id: string;                                    // Unique identifier
-  title: string;                                 // Book title
-  author: string;                                // Author name(s)
-  genre: string;                                 // Book genre/category
-  isbn: string;                                  // ISBN number (unique)
-  status: 'available' | 'borrowed' | 'overdue'; // Current availability status
-  coverUrl?: string;                             // Optional cover image URL
-  publishedYear?: number;                        // Publication year
-  borrowerId?: string;                           // ID of current borrower (if borrowed)
-  borrowDate?: string;                           // Date when book was borrowed
-  returnDate?: string;                           // Expected return date
+export interface ProductSize {
+  label: string;
+  description: string;
+  priceModifier: number;
 }
 
-/**
- * Borrower Interface
- * 
- * Represents a library member who can borrow books.
- * Contains contact information and list of currently borrowed books.
- */
-export interface Borrower {
-  id: string;                // Unique identifier
-  name: string;              // Full name
-  email: string;             // Email address (unique)
-  phone: string;             // Phone number
-  address?: string;          // Optional physical address
-  borrowedBooks: string[];   // Array of book IDs currently borrowed
+export interface Category {
+  id: string;
+  name: string;
+  slug: string;
+  imageUrl: string;
 }
 
-/**
- * BorrowTransaction Interface
- * 
- * Represents a book borrowing transaction, tracking the complete
- * lifecycle from checkout to return.
- */
-export interface BorrowTransaction {
-  id: string;                                  // Unique identifier
-  bookId: string;                              // ID of borrowed book
-  borrowerId: string;                          // ID of borrower
-  borrowDate: string;                          // Date book was borrowed (YYYY-MM-DD)
-  dueDate: string;                             // Date book is due (YYYY-MM-DD)
-  returnDate?: string;                         // Date book was returned (YYYY-MM-DD)
-  status: 'active' | 'returned' | 'overdue';  // Current transaction status
+export interface Product {
+  id: string;
+  categoryId: string;
+  name: string;
+  slug: string;
+  description: string;
+  imageUrl: string;
+  galleryUrls: string[];
+  basePrice: number;
+  sizes: ProductSize[];
+  flavors: string[];
+  isFeatured: boolean;
+  isAvailable: boolean;
+}
+
+export interface CartItem {
+  cartItemId: string;
+  productId: string;
+  productName: string;
+  imageUrl: string;
+  size: ProductSize;
+  flavor: string;
+  quantity: number;
+  unitPrice: number;
+}
+
+export type FulfillmentMethod = 'pickup' | 'delivery';
+
+export interface CheckoutDetails {
+  customerName: string;
+  email: string;
+  phone: string;
+  fulfillmentMethod: FulfillmentMethod;
+  deliveryAddress?: string;
+  fulfillmentDate: string;
+  notes?: string;
+}
+
+export interface PlacedOrder extends CheckoutDetails {
+  id: string;
+  items: CartItem[];
+  subtotal: number;
+  total: number;
+  createdAt: string;
 }
